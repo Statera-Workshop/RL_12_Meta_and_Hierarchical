@@ -1,0 +1,9 @@
+name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
+Curriculum_FrozenLakeRandomMaps,1,4120,0.024,0.2,False,,,learns,gain +0.18,515.6
+Harlow_Harlow,1,12544,2.976,4.3,False,,,learns,gain +1.32,24.5
+MAML_FrozenLakeRandomMaps,1,16800,0.121,0.56,True,,,learns,threshold reached,282.5
+Meta_Gradient_A2C_CartPole,1,193,98.474,430.39,False,,,learns,gain +331.92,159.2
+Meta_Gradient_A2C_FrozenLake,1,7329,0.023,0.94,True,,,learns,threshold reached,111.2
+Option_Critic_FrozenLake8x8,1,11643,0.002,1.0,True,,,learns,threshold reached,16.0
+RL2_PPO_FrozenLakeRandomMaps,1,50208,0.36,0.77,True,,,learns,threshold reached,99.4
+SNAIL_FrozenLakeRandomMaps,1,24720,0.325,0.63,True,,,learns,threshold reached,175.9
