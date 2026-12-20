@@ -27,7 +27,18 @@ Model information in this README is generated from the working-group model list 
 
 ## Results (report seeds 10-14)
 
-No report-seed (10-14) results yet. The test procedure is in WG-RL-13 docs/PROCESS.md.
+| Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
+|---|---|---|---|---|---|
+| Curriculum_FrozenLakeRandomMaps | 5 | 0/5 | - | 0.360 | - |
+| Harlow_Harlow | 5 | 0/5 | - | 4.514 | - |
+| MAML_FrozenLakeRandomMaps | 5 | 5/5 | 8246 | 0.532 | - |
+| Meta_Gradient_A2C_CartPole | 5 | 5/5 | 156 | 495.070 | - |
+| Meta_Gradient_A2C_FrozenLake | 5 | 5/5 | 4289 | 0.998 | - |
+| Option_Critic_FrozenLake8x8 | 5 | 5/5 | 4260 | 1.000 | - |
+| RL2_PPO_FrozenLakeRandomMaps | 5 | 5/5 | 30481 | 0.612 | - |
+| SNAIL_FrozenLakeRandomMaps | 5 | 5/5 | 12548 | 0.568 | - |
+
+Source: results/summary.csv; curves: results/curves/
 
 ## Learning check (1 seed, about 25% of the full budget)
 
