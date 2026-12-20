@@ -1,6 +1,8 @@
 name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
 Curriculum_FrozenLakeRandomMaps,1,4120,0.024,0.2,False,,,learns,gain +0.18,515.6
 Harlow_Harlow,1,12544,2.976,4.3,False,,,learns,gain +1.32,24.5
+MACAW_MountainCarContinuousPower,1,18,93.384,93.894,False,101.55,,learns,normalized 101.55,298.7
+MAMBA_MountainCarContinuousPower,1,76,-28.953,-10.576,False,,,learns,gain +18.38,545.7
 MAML_FrozenLakeRandomMaps,1,16800,0.121,0.56,True,,,learns,threshold reached,282.5
 Meta_Gradient_A2C_CartPole,1,193,98.474,430.39,False,,,learns,gain +331.92,159.2
 Meta_Gradient_A2C_FrozenLake,1,7329,0.023,0.94,True,,,learns,threshold reached,111.2

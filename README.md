@@ -1,6 +1,6 @@
 # WG-RL-12 Meta_and_Hierarchical
 
-> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch09 (09_01~09_02) · Environments: CartPole, FrozenLake, FrozenLake8x8, FrozenLakeRandomMaps, Harlow
+> Reinforcement-learning working group (Statera-Workshop) · Book: Vol30 Ch09 (09_01~09_02) · Environments: CartPole, FrozenLake, FrozenLake8x8, FrozenLakeRandomMaps, Harlow, MountainCarContinuousPower
 
 Meta-RL, hierarchical RL and curriculum learning.
 
@@ -15,15 +15,15 @@ Model information in this README is generated from the working-group model list 
 | P01 | Meta-Gradient RL (A2C) | F03 → meta-parameters tuned by gradients | [CartPole](CartPole/P01_Meta_Gradient_A2C.py)<br>[FrozenLake](FrozenLake/P01_Meta_Gradient_A2C.py) | Planned | P-01 | V30 09_01 |
 | P02 | RL² (PPO) | F08 → recurrent policy adapts across episodes | [FrozenLakeRandomMaps](FrozenLakeRandomMaps/P02_RL2_PPO.py) | Planned | P-02 | V30 09_01 |
 | P03 | SNAIL | P02 → temporal convolutions + attention | [FrozenLakeRandomMaps](FrozenLakeRandomMaps/P03_SNAIL.py) | Planned | P-03 | V30 09_01 |
-| P04 | MAMBA | P02 + W → model-based meta-RL | planned: MountainCarCont | Planned | P-04 | V30 09_01 |
-| P05 | MACAW | J04 → offline meta-RL, advantage weighting | planned: MountainCarCont | Planned | P-05 | V30 09_01 |
+| P04 | MAMBA | P02 + W → model-based meta-RL | [MountainCarContinuousPower](MountainCarContinuousPower/P04_MAMBA.py) | Planned | P-04 | V30 09_01 |
+| P05 | MACAW | J04 → offline meta-RL, advantage weighting | [MountainCarContinuousPower](MountainCarContinuousPower/P05_MACAW.py) | Planned | P-05 | V30 09_01 |
 | P06 | MAML | F01 → initialization that adapts in a few gradient steps | [FrozenLakeRandomMaps](FrozenLakeRandomMaps/P06_MAML.py) | Planned | P-06 | V30 09_01 |
 | P07 | SPIRAL | - → self-play on zero-sum games | planned: - | Optional | P-07 | V30 09_01 |
 | P08 | SiMPL | - → skill-based meta-policy learning | planned: - | Optional | P-08 | V30 09_01 |
 | P09 | Pearl (library) | - → library overview, no algorithm code | planned: - | Theory only | P-09 | V30 09_01 |
 | P10 | Harlow Visual Fixation Task | P02 → meta-RL on the Harlow task | [Harlow](Harlow/P10_Harlow.py) | Planned | P-10 | V30 09_01 |
 
-7 of 12 models have code.
+9 of 12 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -48,6 +48,8 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 |---|---|---|---|---|---|
 | Curriculum_FrozenLakeRandomMaps | 1 | 0.024 | 0.2 | learns | gain +0.18 |
 | Harlow_Harlow | 1 | 2.976 | 4.3 | learns | gain +1.32 |
+| MACAW_MountainCarContinuousPower | 1 | 93.384 | 93.894 | learns | normalized 101.55 |
+| MAMBA_MountainCarContinuousPower | 1 | -28.953 | -10.576 | learns | gain +18.38 |
 | MAML_FrozenLakeRandomMaps | 1 | 0.121 | 0.56 | learns | threshold reached |
 | Meta_Gradient_A2C_CartPole | 1 | 98.474 | 430.39 | learns | gain +331.92 |
 | Meta_Gradient_A2C_FrozenLake | 1 | 0.023 | 0.94 | learns | threshold reached |
@@ -55,7 +57,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | RL2_PPO_FrozenLakeRandomMaps | 1 | 0.36 | 0.77 | learns | threshold reached |
 | SNAIL_FrozenLakeRandomMaps | 1 | 0.325 | 0.63 | learns | threshold reached |
 
-8 of 8 runs learn. Source: results/learning_check.csv
+10 of 10 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -77,7 +79,8 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 - Task distribution for RL², SNAIL, MAML and the curriculum: FrozenLake random maps (`generate_random_map`, p = 0.8, not slippery); a trial of RL² and SNAIL is 3 episodes on the same map with the memory kept across them.
 - Harlow: a small reimplementation of the Harlow task (two new objects per episode, one rewarded throughout, 6 choices, positions shuffled); the return is the number of correct choices.
 - MAML records the returns after one adaptation step; the curriculum records greedy evaluation episodes on 8 × 8 random maps only. The meta-gradient A2C learns the discount γ = σ(η). Option-Critic is tabular on FrozenLake 8 × 8.
-- Not implemented: SPIRAL and SiMPL (marked optional, need other environments), Pearl (a library, not an algorithm), MAMBA and MACAW (planned for a later release).
+- MAMBA and MACAW use MountainCarContinuous with the engine power drawn per task from [0.0009, 0.0021] (default 0.0015). MAMBA: a GRU task belief, a belief-conditioned world model and an actor-critic trained in imagination (simplified from the Dreamer-based original); a trial is 2 episodes. MACAW: offline meta-RL, MAML with advantage-weighted regression on fixed datasets per task (learned per-parameter step sizes of the original are not used); `--steps` counts meta-gradient steps, the recorded returns are adaptation tests on new tasks, and the judgment uses the normalized score against the random and rule policies of the test tasks.
+- Not implemented: SPIRAL and SiMPL (marked optional, need other environments), Pearl (a library, not an algorithm).
 
 ## Pseudocode
 
@@ -158,6 +161,44 @@ for iteration = 1, … until the step budget is used do
     Run every trial with the memory kept across its episodes (reset only between trials)   ◀
     GAE over the whole trial (episode ends inside a trial do not cut the return; the trial end does)
     PPO epochs on whole trials (sequences re-evaluated from their start)
+end for
+```
+
+### P04 MAMBA
+
+Parent: P02 + W · Change: model-based meta-RL
+
+```text
+Input  : task belief b (GRU over the transitions of the current trial), world model (Δs, r̂, ĉ) = f(s, a, b),   ◀
+    actor π(a | s, b), critic V(s, b) with a target;  task distribution: MountainCarContinuous with engine power ~ U[0.0009, 0.0021] (default 0.0015)
+Parameters : episodes per trial, imagination horizon H, γ, λ, segment length L, batch, train every U steps
+while the step budget remains do
+    Sample a task; run its episodes with a ~ π(· | s, b), updating b after every transition (b is not reset between the episodes);   ◀
+        store the trial with the belief before each step; every U steps train on segments of stored trials:
+        re-run b over a segment from its stored start, fit f(s, a, b) to (Δs, r, d) and the GRU through it   ◀
+        Imagine H steps from the segment's (s, b) with f and π (b fixed during imagination)
+        λ-returns with r̂, ĉ and the target critic
+        Critic: regress V(s, b) on the λ-returns
+        Actor: maximize the λ-returns by backpropagation through f (Dreamer V1 style)
+end for
+```
+
+### P05 MACAW
+
+Parent: J04 · Change: offline meta-RL, advantage weighting
+
+```text
+D_i ← fixed offline dataset of each training task i (random, rule and noisy-rule episodes, one third each);   ◀
+    Monte-Carlo returns G;  task distribution: MountainCarContinuous with engine power ~ U[0.0009, 0.0021] (default 0.0015)
+Input  : value V_φ(s), Gaussian policy π_θ(a | s) with an advantage-regression head A_θ(s, a)   ◀
+Parameters : inner step sizes α_V, α_π, AWR temperature T and weight cap, advantage-head weight λ, meta-batch M, meta learning rate β
+for k = 1, K do   (meta-gradient steps; no environment interaction for learning)
+    for each of M training tasks: support batch B_s and query batch B_q from D_i
+        φ' = φ − α_V ∇ (V_φ(s) − G)²;  θ' = θ − α_π ∇ [−w log π_θ(a | s) + λ (A_θ(s, a) − (G − V_φ'(s)))²],   ◀
+            w = min(exp((G − V_φ'(s)) / T), w_max)   (on B_s)
+        L_i = (V_φ'(s) − G)² − w log π_θ'(a | s)   (on B_q, gradients through the inner step)   ◀
+    (φ, θ) ← (φ, θ) − β ∇ Σ_i L_i
+    every N steps: new task, adapt on a small offline dataset of it, run the adapted policy (recorded returns)
 end for
 ```
 
