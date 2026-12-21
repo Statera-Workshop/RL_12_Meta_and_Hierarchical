@@ -31,6 +31,8 @@ Model information in this README is generated from the working-group model list 
 |---|---|---|---|---|---|
 | Curriculum_FrozenLakeRandomMaps | 5 | 0/5 | - | 0.360 | - |
 | Harlow_Harlow | 5 | 0/5 | - | 4.514 | - |
+| MACAW_MountainCarContinuousPower | 5 | 0/5 | - | 89.314 | normalized 100.9, rule_return 91.1 |
+| MAMBA_MountainCarContinuousPower | 5 | 1/5 | 118 | -26.317 | - |
 | MAML_FrozenLakeRandomMaps | 5 | 5/5 | 8246 | 0.532 | - |
 | Meta_Gradient_A2C_CartPole | 5 | 5/5 | 156 | 495.070 | - |
 | Meta_Gradient_A2C_FrozenLake | 5 | 5/5 | 4289 | 0.998 | - |
