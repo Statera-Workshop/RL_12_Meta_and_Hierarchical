@@ -22,8 +22,11 @@ Model information in this README is generated from the working-group model list 
 | P08 | SiMPL | - → skill-based meta-policy learning | planned: - | Optional | P-08 | V30 09_01 |
 | P09 | Pearl (library) | - → library overview, no algorithm code | planned: - | Theory only | P-09 | V30 09_01 |
 | P10 | Harlow Visual Fixation Task | P02 → meta-RL on the Harlow task | [Harlow](Harlow/P10_Harlow.py) | Planned | P-10 | V30 09_01 |
+| P11 | PEARL | F12 → probabilistic task embedding + SAC (off-policy meta-RL) | planned: MountainCarCont | Planned |  | V30 09_01 |
+| P12 | VariBAD | P02 → VAE task belief + belief-conditioned policy | planned: FrozenLake | Planned |  | V30 09_01 |
+| P13 | Online Policy Adaptation (RMA) | F08 → privileged environment encoder distilled into a history-based adaptation module | planned: MountainCarCont | Planned |  | V30 09_01 |
 
-9 of 12 models have code.
+9 of 15 models have code.
 
 ## Results (report seeds 10-14)
 
