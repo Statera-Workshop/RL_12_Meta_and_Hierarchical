@@ -24,9 +24,9 @@ Model information in this README is generated from the working-group model list 
 | P10 | Harlow Visual Fixation Task | P02 → meta-RL on the Harlow task | [Harlow](Harlow/P10_Harlow.py) | Planned | P-10 | V30 09_01 |
 | P11 | PEARL | F12 → probabilistic task embedding + SAC (off-policy meta-RL) | planned: MountainCarCont | Planned |  | V30 09_01 |
 | P12 | VariBAD | P02 → VAE task belief + belief-conditioned policy | planned: FrozenLake | Planned |  | V30 09_01 |
-| P13 | Online Policy Adaptation (RMA) | F08 → privileged environment encoder distilled into a history-based adaptation module | planned: MountainCarCont | Planned |  | V30 09_01 |
+| P13 | Online Policy Adaptation (RMA) | F08 → privileged environment encoder distilled into a history-based adaptation module | [MountainCarContinuousPower](MountainCarContinuousPower/P13_RMA.py) | Planned |  | V30 09_01 |
 
-9 of 15 models have code.
+10 of 15 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -60,9 +60,10 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | Meta_Gradient_A2C_FrozenLake | 1 | 0.023 | 0.94 | learns | threshold reached |
 | Option_Critic_FrozenLake8x8 | 1 | 0.002 | 1.0 | learns | threshold reached |
 | RL2_PPO_FrozenLakeRandomMaps | 1 | 0.36 | 0.77 | learns | threshold reached |
+| RMA_MountainCarContinuousPower | 1 | -33.445 | -7.867 | needs tuning (2027) | normalized 26.56 |
 | SNAIL_FrozenLakeRandomMaps | 1 | 0.325 | 0.63 | learns | threshold reached |
 
-10 of 10 runs learn. Source: results/learning_check.csv
+10 of 11 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -85,7 +86,8 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 - Harlow: a small reimplementation of the Harlow task (two new objects per episode, one rewarded throughout, 6 choices, positions shuffled); the return is the number of correct choices.
 - MAML records the returns after one adaptation step; the curriculum records greedy evaluation episodes on 8 × 8 random maps only. The meta-gradient A2C learns the discount γ = σ(η). Option-Critic is tabular on FrozenLake 8 × 8.
 - MAMBA and MACAW use MountainCarContinuous with the engine power drawn per task from [0.0009, 0.0021] (default 0.0015). MAMBA: a GRU task belief, a belief-conditioned world model and an actor-critic trained in imagination (simplified from the Dreamer-based original); a trial is 2 episodes. MACAW: offline meta-RL, MAML with advantage-weighted regression on fixed datasets per task (learned per-parameter step sizes of the original are not used); `--steps` counts meta-gradient steps, the recorded returns are adaptation tests on new tasks, and the judgment uses the normalized score against the random and rule policies of the test tasks.
-- Not implemented: SPIRAL and SiMPL (marked optional, need other environments), Pearl (a library, not an algorithm).
+- RMA (P13, Online Policy Adaptation) uses the same task distribution: phase 1 trains SAC with the privileged engine power through an encoder z = μ(e), phase 2 trains an adaptation module that estimates z from the last 30 (s, a) pairs; the judgment uses the normalized score of the deployed policy on new test tasks. SAC replaces the PPO of the original.
+- Not implemented: SPIRAL and SiMPL (marked optional, need other environments), Pearl (a library, not an algorithm); the PEARL algorithm is listed separately (P11, planned).
 
 ## Pseudocode
 
@@ -236,6 +238,20 @@ for iteration = 1, … until the step budget is used do
     GAE over the whole trial (episode ends inside a trial do not cut the return; the trial end does)
     PPO epochs on whole trials (sequences re-evaluated from their start)
 end for
+```
+
+### P13 Online Policy Adaptation (RMA)
+
+Parent: F08 · Change: privileged environment encoder distilled into a history-based adaptation module
+
+```text
+Input  : environment-factor encoder μ(e) → z (e = privileged engine power), base policy π(a | s, z) with SAC critics,   ◀
+             adaptation module φ(s_{t−k:t−1}, a_{t−k:t−1}) → ẑ
+Parameters : share of phase-1 steps, history length k, latent size, SAC α, τ, γ, |B|
+Phase 1: for episodes on random tasks: act with π(s, μ(e)); SAC updates of π and the critics, μ trained   ◀
+    through the critic loss
+Phase 2: for episodes on random tasks: act with π(s, φ(history)) (π, μ frozen); update φ on ‖φ(history) − μ(e)‖²   ◀
+Deploy on new tasks with ẑ = φ(history) (no access to e)
 ```
 
 ## Sources
