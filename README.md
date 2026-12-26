@@ -41,6 +41,7 @@ Model information in this README is generated from the working-group model list 
 | Meta_Gradient_A2C_FrozenLake | 5 | 5/5 | 4289 | 0.998 | - |
 | Option_Critic_FrozenLake8x8 | 5 | 5/5 | 4260 | 1.000 | - |
 | RL2_PPO_FrozenLakeRandomMaps | 5 | 5/5 | 30481 | 0.612 | - |
+| RMA_MountainCarContinuousPower | 5 | 1/5 | 149 | 18.217 | normalized 41.71, rule_return 91.68 |
 | SNAIL_FrozenLakeRandomMaps | 5 | 5/5 | 12548 | 0.568 | - |
 
 Source: results/summary.csv; curves: results/curves/
