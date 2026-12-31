@@ -25,8 +25,14 @@ Model information in this README is generated from the working-group model list 
 | P11 | PEARL | F12 → probabilistic task embedding + SAC (off-policy meta-RL) | planned: MountainCarCont | Planned |  | V30 09_01 |
 | P12 | VariBAD | P02 → VAE task belief + belief-conditioned policy | planned: FrozenLake | Planned |  | V30 09_01 |
 | P13 | Online Policy Adaptation (RMA) | F08 → privileged environment encoder distilled into a history-based adaptation module | [MountainCarContinuousPower](MountainCarContinuousPower/P13_RMA.py) | Planned |  | V30 09_01 |
+| P14 | HIRO | H20 → goal-conditioned two-level hierarchy with off-policy goal relabeling | planned: InvertedPendulum | Planned |  | V30 09_01 |
+| P15 | HAC (Hierarchical Actor-Critic) | H20 → multi-level goal-conditioned policies with hindsight action and goal transitions | planned: FrozenLake | Planned |  | V30 09_01 |
+| X01 | Progress & Compress (P&C) | F03 → per-task active column distilled into a knowledge base with online EWC | planned: CartPole | Planned |  | V30 09_01 |
+| X02 | CLEAR | M02 → IMPALA with behavior-cloning terms on replayed experience against forgetting | planned: CartPole | Planned |  | V30 09_01 |
+| X03 | CompoNet | F12 → a new policy module per task composing earlier modules through attention (SAC) | planned: MountainCarCont | Planned |  | V30 09_01 |
+| X04 | HyperCRL | W12 → hypernetwork generating task-specific dynamics-model weights for MPC, regularized on earlier tasks | planned: MountainCarCont | Planned |  | V30 09_01 |
 
-10 of 15 models have code.
+10 of 21 models have code.
 
 ## Results (report seeds 10-14)
 
