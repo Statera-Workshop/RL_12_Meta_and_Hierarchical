@@ -38,14 +38,18 @@ Model information in this README is generated from the working-group model list 
 
 | Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
 |---|---|---|---|---|---|
+| CLEAR_CartPole | 5 | 0/5 | - | 149.738 | - |
+| CompoNet_MountainCarContinuous | 5 | 2/5 | 216 | 14.690 | - |
 | Curriculum_FrozenLakeRandomMaps | 5 | 0/5 | - | 0.360 | - |
 | Harlow_Harlow | 5 | 0/5 | - | 4.514 | - |
+| HyperCRL_MountainCarContinuous | 5 | 0/5 | - | 29.896 | - |
 | MACAW_MountainCarContinuousPower | 5 | 0/5 | - | 89.314 | normalized 100.9, rule_return 91.1 |
 | MAMBA_MountainCarContinuousPower | 5 | 1/5 | 118 | -26.317 | - |
 | MAML_FrozenLakeRandomMaps | 5 | 5/5 | 8246 | 0.532 | - |
 | Meta_Gradient_A2C_CartPole | 5 | 5/5 | 156 | 495.070 | - |
 | Meta_Gradient_A2C_FrozenLake | 5 | 5/5 | 4289 | 0.998 | - |
 | Option_Critic_FrozenLake8x8 | 5 | 5/5 | 4260 | 1.000 | - |
+| Progress_and_Compress_CartPole | 5 | 0/5 | - | 50.796 | - |
 | RL2_PPO_FrozenLakeRandomMaps | 5 | 5/5 | 30481 | 0.612 | - |
 | RMA_MountainCarContinuousPower | 5 | 1/5 | 149 | 18.217 | normalized 41.71, rule_return 91.68 |
 | SNAIL_FrozenLakeRandomMaps | 5 | 5/5 | 12548 | 0.568 | - |
