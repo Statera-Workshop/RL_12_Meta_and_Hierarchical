@@ -1,12 +1,16 @@
 name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
+CLEAR_CartPole,1,3543,26.294,36.74,False,,,learns,gain +10.45,47.7
+CompoNet_MountainCarContinuous,1,48,-32.727,-19.47,False,,,learns,gain +13.26,665.9
 Curriculum_FrozenLakeRandomMaps,1,4120,0.024,0.2,False,,,learns,gain +0.18,515.6
 Harlow_Harlow,1,12544,2.976,4.3,False,,,learns,gain +1.32,24.5
+HyperCRL_MountainCarContinuous,1,40,67.759,43.141,False,,,needs tuning (2027),gain -24.62,574.3
 MACAW_MountainCarContinuousPower,1,18,93.384,93.894,False,101.55,,learns,normalized 101.55,298.7
 MAMBA_MountainCarContinuousPower,1,76,-28.953,-10.576,False,,,learns,gain +18.38,545.7
 MAML_FrozenLakeRandomMaps,1,16800,0.121,0.56,True,,,learns,threshold reached,282.5
 Meta_Gradient_A2C_CartPole,1,193,98.474,430.39,False,,,learns,gain +331.92,159.2
 Meta_Gradient_A2C_FrozenLake,1,7329,0.023,0.94,True,,,learns,threshold reached,111.2
 Option_Critic_FrozenLake8x8,1,11643,0.002,1.0,True,,,learns,threshold reached,16.0
+Progress_and_Compress_CartPole,1,2512,29.765,43.16,False,,,learns,gain +13.40,89.5
 RL2_PPO_FrozenLakeRandomMaps,1,50208,0.36,0.77,True,,,learns,threshold reached,99.4
 RMA_MountainCarContinuousPower,1,39,-33.445,-7.867,False,26.56,,needs tuning (2027),normalized 26.56,250.3
 SNAIL_FrozenLakeRandomMaps,1,24720,0.325,0.63,True,,,learns,threshold reached,175.9
